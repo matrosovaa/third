@@ -1,0 +1,6 @@
+[
+  {"op": "load_const", "value": 164},
+  {"op": "read", "address": 564},
+  {"op": "write", "address": 690},
+  {"op": "eq", "address": 101}
+]
