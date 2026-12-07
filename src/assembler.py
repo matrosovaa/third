@@ -1,8 +1,10 @@
-"""Консольный ассемблер УВМ: JSON-программа во внутреннее представление."""
+"""Консольный ассемблер УВМ: JSON-программа в двоичный машинный код."""
 
 import argparse
+import os
 import sys
 
+from encoder import assemble, format_bytes
 from errors import AssemblerError
 from reader import load_program
 
@@ -23,10 +25,19 @@ def build_parser():
     return parser
 
 
-def print_intermediate(program):
-    """Печатает поля и значения каждой команды."""
-    for instruction in program:
-        print(instruction)
+def write_binary(path, chunks):
+    """Записывает машинный код в файл, создавая каталог при нужде."""
+    directory = os.path.dirname(path)
+    if directory:
+        os.makedirs(directory, exist_ok=True)
+    with open(path, "wb") as target:
+        target.write(b"".join(chunks))
+
+
+def print_bytes(chunks):
+    """Печатает байты каждой команды на отдельной строке."""
+    for chunk in chunks:
+        print(format_bytes(chunk))
 
 
 def main(argv=None):
@@ -34,11 +45,14 @@ def main(argv=None):
     args = build_parser().parse_args(argv)
     try:
         program = load_program(args.source)
+        chunks = assemble(program)
+        write_binary(args.output, chunks)
     except (AssemblerError, OSError) as error:
         print(f"Ошибка: {error}", file=sys.stderr)
         return EXIT_ERROR
+    print(f"Ассемблировано команд: {len(chunks)}")
     if args.test:
-        print_intermediate(program)
+        print_bytes(chunks)
     return EXIT_OK
 
 
