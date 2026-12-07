@@ -1,4 +1,4 @@
-# third_16
+# third
 
 Ассемблер и интерпретатор учебной виртуальной машины (УВМ), практическая
 работа №3, вариант 16, курс «Конфигурационное управление». Язык реализации:
@@ -94,8 +94,8 @@ git --version
 in PATH`):
 
 ```bash
-git clone https://github.com/<логин>/third_16.git
-cd third_16
+git clone https://github.com/<логин>/third.git
+cd third
 code .
 ```
 
@@ -163,7 +163,7 @@ deactivate
 
 Каждый этап сохраняется отдельным коммитом по спецификации Conventional
 Commits. Первичная настройка и публикация нового репозитория (пустой
-репозиторий `third_16` предварительно создаётся на github.com):
+репозиторий `third` предварительно создаётся на github.com):
 
 ```bash
 git config --global user.name "Имя Фамилия"
@@ -171,7 +171,7 @@ git config --global user.email "почта@example.com"
 git init -b main
 git add .
 git commit -m "feat(assembler): add JSON assembler front-end (stage 1)"
-git remote add origin https://github.com/<логин>/third_16.git
+git remote add origin https://github.com/<логин>/third.git
 git push -u origin main
 ```
 
